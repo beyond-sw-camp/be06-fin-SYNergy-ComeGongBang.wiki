@@ -1,11 +1,13 @@
-<h1> Index </h1>
+<h1> 📝 Index </h1>
     <ul>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🦗 테스트1</a> </li>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🍺 테스트2</a> </li>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🪖 테스트3</a> </li>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🐜 테스트4</a> </li>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🌚 테스트5</a> </li>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🌊 테스트6</a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🦗 프로젝트 설명</a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🍺 시스템 아키텍쳐</a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 📤 CI/CD </a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🐜 Redis) 쿠폰 선착순 기능 </a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🔍 ELS) 검색 성능기능 개선</a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🌚 백엔드 단위 테스트</a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🌝 프론트 단위 테스트</a> </li>
+        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🌓 통합테스트</a> </li>
     </ul>
 
 <h1> 🤡 Test2 </h1>
