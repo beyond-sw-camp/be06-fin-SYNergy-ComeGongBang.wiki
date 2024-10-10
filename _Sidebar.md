@@ -3,7 +3,7 @@
         <h4><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%E2%9C%8F-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EB%AA%85"> 🦗 프로젝트 설명</a></h4>
         <h4><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%F0%9F%93%90-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90"> 🍺 시스템 아키텍쳐</a></h4>
         <h4><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%F0%9F%93%8C-CI-CD"> 📤 CI/CD </a></h4>
-        <h4><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🐜 Redis) 쿠폰 선착순 기능 </a></h4>
+        <h4><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%E2%8F%B3-Redis)-%EC%BF%A0%ED%8F%B0-%EC%84%A0%EC%B0%A9%EC%88%9C-%EA%B8%B0%EB%8A%A5-%EC%A0%81%EC%9A%A9%EA%B3%BC%EC%A0%95"> 🐜 Redis) 쿠폰 선착순 기능 </a></h4>
         <h4><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🔍 ELS) 검색 성능기능 개선</a></h4>
         <h4><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🌚 백엔드 단위 테스트</a></h4>
         <h4><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🌝 프론트 단위 테스트</a></h4>
