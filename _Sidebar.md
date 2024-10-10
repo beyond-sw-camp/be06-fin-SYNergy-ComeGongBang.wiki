@@ -1,6 +1,6 @@
 <h1> 📝 Index </h1>
     <ul>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🦗 프로젝트 설명</a> </li>
+        <li><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%E2%9C%8F-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EB%AA%85"> 🦗 프로젝트 설명</a> </li>
         <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🍺 시스템 아키텍쳐</a> </li>
         <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 📤 CI/CD </a> </li>
         <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🐜 Redis) 쿠폰 선착순 기능 </a> </li>
