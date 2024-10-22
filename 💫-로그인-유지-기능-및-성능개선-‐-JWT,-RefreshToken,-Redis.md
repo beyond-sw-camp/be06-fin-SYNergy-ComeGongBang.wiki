@@ -98,8 +98,10 @@ Refresh Token에 의해서 재발급이 가능하기에, AccessToken의 만료�
 
 ### ❓❓ 만약에 Access Token 과 Refresh Token이 둘 다 탈취된다면?
 
-
+***
 <br><br><br><br>
+
+
 
 
 ## ❗❗ Refresh Token을 전달 할 경우에는 반드시 추가적인 작업이 필요하다!
@@ -107,7 +109,6 @@ Refresh Token에 의해서 재발급이 가능하기에, AccessToken의 만료�
 ![image](https://github.com/user-attachments/assets/394d63ae-e668-44f5-9d84-fdf7ae79d50e)
 
 
-시너지 팀 또한, RefreshToken 을 구현하면서 위와 같은 고민을 하게 되었다.  
 
 실제로, Refresh Token만 구현하고 아무런 대처를 하지 않는다면, 그저 해커가 더욱 신나게 날 뛸 수 있도록 도와주는 상황이 발생하게 된다.  
 따라서 Refresh Token에 대해서도 보안을 강화해주기로 결심하게 된다.  
@@ -118,7 +119,10 @@ Refresh Token에 의해서 재발급이 가능하기에, AccessToken의 만료�
 
 ### 👌첫 번째 전략 : RTR 전략 (RefreshToken Rotation)
 
-해당 전략을 간략히 설명하자면, 기존에는 AT(Access Token)가 만료시 AT 만 재갱신을 시켜주었었다면, 이제는 RT(Refresh TOken) 또한 재갱신을 시키는 방법이다. 
+해당 전략을 간략히 설명하자면,  
+기존에는 AT(Access Token)가 만료시 AT 만 재갱신을 시켜주었었다면, 이제는 RT(Refresh Token) 또한 재갱신을 시키는 방법이다. 
+
+<br>
 
 ![image](https://github.com/user-attachments/assets/0da05c2e-1b4e-4e8b-8ee2-fc87ce93c9a7)
 
@@ -144,11 +148,13 @@ RT 또한 재갱신이 되었기 때문에, 이전에 가지고 있던(사용되
 <br>
 따라서 시너지 팀은 두번째 전략을 세우게 되었다.
 
-<br>
+<br><br>
 
 ### 👌 두 번째 전략 : 로그아웃 BlackList 전략
 
 BlackList 전략은 로그아웃시에, Database 안에 블랙리스트로 등록 해버리는 전략이다.
+<br>
+
 ![image](https://github.com/user-attachments/assets/592dc36d-0690-45d4-8346-2fb9662166cd)
 
 
@@ -157,10 +163,12 @@ BlackList 전략은 로그아웃시에, Database 안에 블랙리스트로 등�
 AT 와 RT 모두 Database 에 블랙리스트 토큰을 저장시킨다. 
 
 <br>
+
 이말은 즉, 이제 해당 토큰은 블랙리스트로 등록 되었기 때문에, "이후에 들어오는 같은 토큰은 모두 탈취된 토큰으로 간주하겠다." 를 의미한다.   
 따라서 로그아웃 요청을 하고 난 후에 이후에 들어오는 탈취 토큰은 불법 토큰으로 간주하고 그 즉시 삭제시킬 수 있게된다.
 
 <br>
+
 이로써 다양한 보안과정을 통해서 Token에 보안성을 강화 시켜줄 수 있었다.
 
 ---
