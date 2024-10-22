@@ -1,7 +1,9 @@
 
 ## Overview
-- Elasticsearch : 7.17.16
-- Logstash : 
+- #### Elasticsearch 7.17.16
+- #### Logstash 
+- #### spring data elasticsearch
+- #### 
 
 #### 검색 기능 
 - 카테고리 검색 : 카테고리 분류를 통해 상품을 검색. 
