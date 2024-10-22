@@ -169,22 +169,27 @@ AT 와 RT 모두 Database 에 블랙리스트 토큰을 저장시킨다.
   
 DB에 대한 부담 증가는 다음과 같다.  
 
+![image](https://github.com/user-attachments/assets/e44e0932-1d87-418a-bb74-1d0569b7e45e)
+
 
 짧은 AT의 만료시간 마다, blackList 조회는 일어나고,  
 매 로그아웃 요청마다 DB안에 2개의 데이터도 고정적으로 쌓이게 되어 주기적으로 삭제 시켜주는 작업까지 필요하게 되었다.
 
 
+![image](https://github.com/user-attachments/assets/5a20d98b-3b88-4608-89a7-e3a31923dfbe)
+
+<br><br>
+
+## 👊 Redis 도입
+
+따라서 해당 문제점을 개선하고자, Redis 를 도입하기로 결정하였다.  
+Redis는 In-memory 방식이므로 디스크가 아닌 메모리에 저장되기 때문에 데이터를 조회할때 속도가 빠르고,   
+TTL 기능을 기본적으로 제공 해주기 때문에, 만료된 토큰을 자동 삭제하여 DB의 부하를 줄일 수 있어  
+성능 개선에 적합하다고 판단하였다.
 
 
 
-
-따라서 보안을 높인 Refresh Token 전략을 가져가기 위해서 Redis 를 도입하고자 합니다! 
-
-Cache DB의 특성상 빠른 조회 및 주기적인 초기화도 가능하니 적합하다고 판단이 되고 있습니다.
-
-
-
-
+---
 
 ## 💫 로그인 블랙리스트 성능개선
 
