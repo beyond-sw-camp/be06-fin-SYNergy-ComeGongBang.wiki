@@ -1,6 +1,5 @@
 <h1> 📝 Index </h1>
-
-    <ul>
+<ul>
         <h4><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%E2%9C%8F-About-Project"> 🦗 프로젝트 설명</a></h4>
         <h4><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%F0%9F%93%90-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90"> 🍺 시스템 아키텍쳐</a></h4>
 <h4><a href="https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%E2%98%81-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90"> ☁ 소프트웨어 아키텍쳐</a></h4>
