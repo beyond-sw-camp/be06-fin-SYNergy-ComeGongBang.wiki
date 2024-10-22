@@ -3,7 +3,7 @@
 이 중에서 컴공방은 세션 방식과 토큰 방식 중 왜 토큰 방식을 택했으며,  
 토큰 방식 중 JWT를 선택하게 되면서 얻었던 보안적인 고찰에 대해서 기술하고자 한다.
 
-
+<br><br>
 ## 🔍 프로젝트에서 토큰 방식을 택했던 이유
 본 프로젝트는 서버를 단일 서버가 아닌 쿠버네티스 환경에 올렸기 때문에,  
 쿠버네티스 환경을 통해서 서버의 개수를 자유롭게 오토 스케일링하는 자율성을 가질 수 있었다.  
@@ -166,64 +166,6 @@ AT 와 RT 모두 Database 에 블랙리스트 토큰을 저장시킵니다.
 
 
 
-JWT 확인 필터
-
-// 1. 쿠키를 통한 요청 받기
-if(request.getCookies() != null){
-    for(Cookie cookie : request.getCookies()){
-        if(cookie.getName().equals("JToken")){
-            accessToken = cookie.getValue();
-        }
-        if (cookie.getName().equals("RefreshToken")) {
-            refreshToken = cookie.getValue();
-        }
-    }
-}
-
-
-// 2. 블랙리스트에 등록되어 있으면 불법 토큰으로 판단
-    if(blackListTokenService.checkBlackList(accessToken,refreshToken)){
-        System.out.println("블랙리스트 토큰");
-
-        // 불법 쿠키 삭제
-        Cookie deleteAccessTokenCookie = new Cookie("JToken", null);
-        deleteAccessTokenCookie.setMaxAge(0);
-        deleteAccessTokenCookie.setPath("/");
-        response.addCookie(deleteAccessTokenCookie);
-
-        Cookie deleteRefreshTokenCookie = new Cookie("RefreshToken", null);
-        deleteRefreshTokenCookie.setMaxAge(0);
-        deleteRefreshTokenCookie.setPath("/");
-        response.addCookie(deleteRefreshTokenCookie);
-
-       ---중략---
-    }
-
-
-BlackList 탐색 서비스
-
-public class BlackListTokenService {
-
-    private final BlackListTokenRepository blackListTokenRepository;
-
-    public boolean checkBlackList(String accessToken, String refreshToken){
-        boolean existAccess = false;
-        boolean existRefresh = false;
-        if(accessToken != null){
-            existAccess = blackListTokenRepository.existsByToken(accessToken);
-        }
-        if(refreshToken != null){
-            existRefresh = blackListTokenRepository.existsByToken(refreshToken);
-        }
-
-        if(existAccess || existRefresh){
-            return true;
-        }
-        return false;
-    }
-}
-
-
 이로써 다양한 보안과정을 통해서 Token에 보안성을 강화 시켜줄 수 있었습니다.
 
 
@@ -273,7 +215,7 @@ RTR(Refresh Token Rotation)방식은 사용자가 더이상 프로그램을 사�
 ***
 
 
-### Redis 적용
+## Redis 적용
 
 ![image](https://github.com/user-attachments/assets/6e6c49af-59b7-4292-a5ac-06712e182ce6)
 
