@@ -15,7 +15,8 @@ e-commerce 사이트인 “컴공방”에서는 빈번한 상품 검색이 사�
 
 ## 🔍 Elastic Search, Logstash 적용
 ### Elasticsearch
-Elasticsearch는 분산형 검색 엔진으로, 역색인(inverted index) 방식을 통해 대용량 데이터를 빠르게 검색할 수 있다. 따라서 키워드 검색에 Elasticsearch를 적용하여 데이터 조회 성능을 개선했다.
+Elasticsearch는 분산형 검색 엔진으로, 역색인(inverted index) 방식을 통해 대용량 데이터를 빠르게 검색할 수 있다.<br/>
+따라서 키워드 검색에 Elasticsearch를 적용하여 데이터 조회 성능을 개선했다.
 
 ### Logstash
 Logstash는 실시간 데이터 파이프라인 기능을 갖춘 오픈 소스 데이터 수집 엔진으로, DB의 데이터를 Elasticsearch에 자동으로 동기화할 수 있게 해준다.<br/>
