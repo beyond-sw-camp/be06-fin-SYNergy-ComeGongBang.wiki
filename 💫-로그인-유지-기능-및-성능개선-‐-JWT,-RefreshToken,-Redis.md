@@ -10,9 +10,9 @@
 
 [시스템 아키텍처](https://github.com/beyond-sw-camp/be06-fin-SYNergy-ComeGongBang/wiki/%F0%9F%93%90-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90)
 
-
-
+<br><br>
 하지만 세션 방식의 가장 큰 단점이라고 한다면 아래와 같을 것이다.
+
 ![image](https://github.com/user-attachments/assets/55f3d85f-f791-4910-8a5d-b054455bf84f)
 
 
@@ -37,7 +37,7 @@
 
 문제는 토큰이 탈취 될 경우에 발생된다.
 
-
+<br><br>
 
 ### 🥊 서버는 정상적인 유저의 토큰인지, 해커에게 탈취된 토큰인지 알 수가 없다.
 
@@ -50,18 +50,15 @@ JWT 특성상 암호화를 건다고는 하지만, 서버의 입장문으로서 
 
 따라서 반드시 해당 상황에 대처하기 위한 추가적인 작업들이 필요된다.
 
-
-
-
+<br><br>
 
 ## 🔨 컴공방의 보안성 강화 방법
 
 시너지팀은 아래와 같은 3가지 방법으로 보안성을 강화시켜보고자 노력하였다.
 
+<br><br>
 
-
-
-### 🔨 1차적 보안 : Http Only, Secure 설정
+### ⭐ 1차적 보안 : Http Only, Secure 설정
 쿠키로 전달하는 과정 중 Http Only , Secure 의 설정을 추가적으로 걸어줌으로서, 쿠키의 보안성을 높일 수 있었다.
 
 ![image](https://github.com/user-attachments/assets/06986c96-41ff-4c9c-b98b-677177650501)
@@ -74,6 +71,7 @@ JWT 특성상 암호화를 건다고는 하지만, 서버의 입장문으로서 
 **2. Secure** : 해당 옵션은 HTTP 가 아닌 HTTPS 에서의 환경에서만 쿠키를 주고받을 수 있게 설정한다. 
 즉, HTTP 환경에서는 쿠키가 절대로 세팅 될 수 없기에 SSL 이라는 보안의 힘을 얻어 갈 수 있게 되었다.
 
+<br><br>
 
 ### ❓ 하지만, 만일 해커가 1차적인 보안을 뚫고 Access Token 을 탈취 할 경우엔?
 
@@ -83,7 +81,7 @@ JWT 특성상 암호화를 건다고는 하지만, 서버의 입장문으로서 
 
 
 
-### 🔨 2차적 보안 : Refresh Token 추가 전달
+### ⭐ 2차적 보안 : Refresh Token 추가 전달
 ![image](https://github.com/user-attachments/assets/b57eca63-b82e-4e33-90c7-b27fb320fe8f)
 
 
