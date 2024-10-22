@@ -1,14 +1,16 @@
 
 
-## 선착순 쿠폰 기능
+## 〠 선착순 쿠폰 기능
 
-본 프로젝트에서는 사용자를 위해서 이벤트 선착순 쿠폰을 발행한다. 이벤트 쿠폰 페이지에 들어가면 선착순으로 발급 받을 수 있는 쿠폰을 볼 수 있고, 해당 쿠폰을 클릭하면 **대기열창**이 뜬다. 대기 순서가 되면 쿠폰이 발급된 것을 확인할 수 있다.<br>
-<img src="https://github.com/user-attachments/assets/d6886239-5d56-49e9-b755-fae58ac2e978" alt="설명" width="300"/>  
-<img src="https://github.com/user-attachments/assets/53e45b03-0aa9-4f91-adb3-f20a1971e262" alt="설명" width="300"/>  
-<img src="https://github.com/user-attachments/assets/391a06a9-0628-428b-99e1-0c535866291b" alt="설명" width="300"/>  
+본 프로젝트에서는 사용자를 위해서 이벤트 선착순 쿠폰을 발행한다. 이벤트 쿠폰 페이지에 들어가면 선착순으로 발급 받을 수 있는 쿠폰을 볼 수 있고, 해당 쿠폰을 클릭하면 **대기열창**이 뜬다. 대기 순서가 되면 쿠폰이 발급된 것을 확인할 수 있다.<br/><br/>
+<img src="https://github.com/user-attachments/assets/d6886239-5d56-49e9-b755-fae58ac2e978" alt="설명" width="800"/>  
+<img src="https://github.com/user-attachments/assets/53e45b03-0aa9-4f91-adb3-f20a1971e262" alt="설명" width="800"/>  
+<img src="https://github.com/user-attachments/assets/391a06a9-0628-428b-99e1-0c535866291b" alt="설명" width="800"/>  
 
 
 선착순 쿠폰 기능에 대기열을 도입하기까지의 과정을 알아보자  
+
+---
 
 ## 초기 쿠폰 발급
 
@@ -18,7 +20,7 @@
 
 또한 동시성 제어가 되지 않은 상황이라 1초에 30명이 요청하는 상황에서도 **13.66%의 높은 에러율**을 보였으며, 더 많은 요청이 들어올수록 에러율은 높아지게 됐다.  
 
-<img src="https://github.com/user-attachments/assets/df3bdc1b-3567-41e3-b30d-af66f78a11cf" alt="설명" width="300"/>  
+<img src="https://github.com/user-attachments/assets/df3bdc1b-3567-41e3-b30d-af66f78a11cf" alt="설명" width="700"/>  
 
 
 <br>
@@ -47,7 +49,7 @@ Pessimistic Lock은 DB 레벨에서 동작하며 트랜잭션 단위로 자원�
 <br>
 <br>
 부하테스트 결과를 보면, Pessimistic Lock을 적용했을 때 에러가 0%로 줄어든 것을 확인할 수 있다.<br>
-<img src="https://github.com/user-attachments/assets/623fdf25-f5d0-42a4-a636-d5ed951102a5" alt="설명" width="300"/> 
+<img src="https://github.com/user-attachments/assets/623fdf25-f5d0-42a4-a636-d5ed951102a5" alt="설명" width="600"/> 
 
 <br>
 
@@ -62,6 +64,7 @@ Pessimistic Lock은 DB 레벨에서 동작하며 트랜잭션 단위로 자원�
    - 트래픽 폭증 시 이를 DB 레벨에서만 처리하다보니 DB 병목 현상이 발생,  
    다른 자원에 대한 요청이라도 서버와 DB가 과부하 상태에 놓여 모든 요청이 지연되거나 실패하게 된다.
 
+---
 
 ## Redis Sorted Set 대기열 쿠폰 발급
 
