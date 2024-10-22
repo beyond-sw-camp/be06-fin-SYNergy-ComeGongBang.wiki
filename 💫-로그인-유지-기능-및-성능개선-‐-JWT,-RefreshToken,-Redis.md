@@ -205,7 +205,20 @@ Redis는 In-memory 방식이므로 디스크가 아닌 메모리에 저장되기
 TTL 기능을 기본적으로 제공 해주기 때문에, 만료된 토큰을 자동 삭제하여 DB의 부하를 줄일 수 있어  
 성능 개선에 적합하다고 판단하였다.
 
-
-
+<br>
+RDB에 있는 정보를 Redis로 옮기게 되면서 성능적인 개선은 다음과 같다.
 
 <br>
+
+- TTL 기간을 RefreshToken 의 만료시간과 동일하게 설정해주어, 개별 토큰마다 자동삭제가 가능해졌다.
+![image](https://github.com/user-attachments/assets/94cd1045-49f4-4e2b-ab09-36e0ac8485fe)
+
+<br>
+
+- DB에서 조회 하지않고, 사전에 In-memory Database 에서 값을 조회하기에, 조회 속도가 빠르며 DB에 대한 부담도 줄일 수 있었다.
+![image](https://github.com/user-attachments/assets/15762685-2146-473c-9aed-268e3462698c)
+
+
+<br><br>
+
+TODO : 마무리 멘트 및 내용 추가
