@@ -96,7 +96,7 @@ Refresh Token에 의해서 재발급이 가능하기에, AccessToken의 만료�
 
 하지만, Refresh Token을 구현하게 되면서, 2차적인 생각이 들게되었다.
 
-**❓❓ 만약에 Access Token 과 Refresh Token이 둘 다 탈취된다면?**
+### ❓❓ 만약에 Access Token 과 Refresh Token이 둘 다 탈취된다면?
 
 
 <br><br><br><br>
