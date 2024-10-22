@@ -111,60 +111,33 @@ Refresh Token에 의해서 재발급이 가능하기에, AccessToken의 만료�
 ![image](https://github.com/user-attachments/assets/394d63ae-e668-44f5-9d84-fdf7ae79d50e)
 
 
-시너지 팀도 RefreshToken 을 구현하면서, 위와 같은 고민을 하게 되었고, 실제로, Refresh Token만 구현하고 아무런 대처를 하지 않는다면, 그저 해커가 더욱 신나게 날 뛸 수 있도록 도와주는 상황이 발생할 수도 있습니다.
+시너지 팀도 RefreshToken 을 구현하면서, 위와 같은 고민을 하게 되었다.  
+  
+실제로, Refresh Token만 구현하고 아무런 대처를 하지 않는다면, 그저 해커가 더욱 신나게 날 뛸 수 있도록 도와주는 상황이 발생하게 된다.
 
 
-
-따라서 저는 Refresh Token에 대해서도 보안을 강화해주기로 결심하게 됩니다.
-
+따라서 Refresh Token에 대해서도 보안을 강화해주기로 결심하게 된다.
 
 
+## 💪 Refresh Token 보안 전략 2가지 ( RTR / BlackList ) 
 
-
-
-
-💪 Refresh Token 보안 전략 2가지 ( RTR / BlackList ) 
-
+![image](https://github.com/user-attachments/assets/cf9cf541-62fd-4825-98a5-3ce7763c7cbf)
 
 
 👌첫 번째 전략 : Refresh Token Rotation 이라고 칭하는 RTR 전략
-해당 전략을 간략히 설명드리자면, 기존에는 AT(Access Token)가 만료시 AT 만 재갱신을 시켜주었었다면, 이제는 RT(Refresh TOken) 또한 재갱신을 시키는 방법입니다! 
+해당 전략을 간략히 설명드리자면, 기존에는 AT(Access Token)가 만료시 AT 만 재갱신을 시켜주었었다면, 이제는 RT(Refresh TOken) 또한 재갱신을 시키는 방법이다. 
 
 
+해당 방법의 효과는 다음과 같다.
 
-해당 방법의 효과는 다음과 같습니다.
-
-RT 가 재갱신이 될 때 해당 토큰을 DB에 저장을 하고, 이전에 가지고 있던 RT 는 쓸모가 없어지는 것 입니다. 즉, 해커가 가지고 있는 RT 로는 이제 더이상 AT의 재갱신이 불가능합니다. ( 1회용성 RT 라고도 불리웁니다. ) 
-
-if(jwtUtil.isExpired(accessToken)){
-
-    String reIssuedAccessToken = refreshTokenService.reIssueAccessToken(refreshToken);
+RT 또한 재갱신이 되었기 때문에, 이전에 가지고 있던(사용되었던) RT 는 더이상 사용할 수 없는 토큰이 되어버린다.  
+즉, 해커가 탈취한 과거의 RT 로는 이제 더이상 AT의 재갱신이 불가능하게 된다. ( 1회용성 RT 라고도 불리운다. ) 
 
 
-    ---검증 과정 중략---
+### 🔍 RTR 전략의 한계
 
-
-    // AccessToken 재갱신
-    token = reIssuedAccessToken;
-    Cookie cookie = new Cookie("JToken", token);
-    cookie.setHttpOnly(true);
-    cookie.setSecure(true);
-    cookie.setPath("/");
-    response.addCookie(cookie);
-
-
-    // RefreshToken 재갱신
-    refreshToken = refreshTokenService.reIssueRefreshToken(refreshToken); //RTR 적용
-    Cookie reissuedRefreshToken = new Cookie("RefreshToken", refreshToken);
-    reissuedRefreshToken.setHttpOnly(true);
-    reissuedRefreshToken.setSecure(true);
-    reissuedRefreshToken.setPath("/");
-    response.addCookie(reissuedRefreshToken);
-}
-
-
-하지만 해당 RTR 전략도 분명 허점이 존재합니다. 
-
+아쉽게도, 해당 RTR 전략 또한 허점이 존재한다.  
+1. 
 만일, 사용자가 가장 마지막에 사용한 RT 를 해커가 확보하게 된다면 어떻게 될까요?
 
 
