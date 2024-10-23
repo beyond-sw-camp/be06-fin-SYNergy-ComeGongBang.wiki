@@ -59,7 +59,7 @@ Jenkins를 통해 ***새로운 버전을 자동으로 배포하고 관리*** 하
 #### 3. Jenkins 파이프라인 실행
 - 젠킨스는 아래와 같은 파이프라인의 절차를 실행
 
-#### &nbsp; a. 새로운 버전으로 업데이트된 main brnach를 clone
+#### &nbsp; a. 새로운 버전으로 업데이트된 main branch를 clone
 
 #### &nbsp; b. 프로젝트 빌드
 - backend : `./gradlew bootjar`
