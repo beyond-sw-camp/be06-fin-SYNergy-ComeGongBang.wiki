@@ -213,15 +213,15 @@ RDB에 있는 정보를 Redis로 옮기게 되면서 성능적인 개선은 다�
 
 <br>
 
-- TTL 기간을 RefreshToken 의 만료시간과 동일하게 설정해주어, 개별 토큰마다 자동삭제가 가능해졌다.
-![image](https://github.com/user-attachments/assets/94cd1045-49f4-4e2b-ab09-36e0ac8485fe)
+- DB에서 조회 하지않고, 사전에 In-memory Database 에서 값을 조회하기에, 조회 속도가 빠르며 DB에 대한 부담도 줄일 수 있었다.  
+- TTL 기간을 RefreshToken 의 만료시간과 동일하게 설정해주어, 개별 토큰마다 자동삭제가 가능해졌다.  
 
-<br>
-
-- DB에서 조회 하지않고, 사전에 In-memory Database 에서 값을 조회하기에, 조회 속도가 빠르며 DB에 대한 부담도 줄일 수 있었다.
 ![image](https://github.com/user-attachments/assets/15762685-2146-473c-9aed-268e3462698c)
+
+![image](https://github.com/user-attachments/assets/94cd1045-49f4-4e2b-ab09-36e0ac8485fe)
 
 
 <br><br>
 
+## 👊 Redis 도입
 TODO : 마무리 멘트 및 내용 추가
